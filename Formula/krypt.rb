@@ -5,7 +5,7 @@
 class Krypt < Formula
   desc "Cross-platform dotfiles manager. Rust binary. Config-driven."
   homepage "https://github.com/kryptic-sh/krypt"
-  version "0.6.1"
+  version "0.7.0"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -14,12 +14,12 @@ class Krypt < Formula
   depends_on :macos
 
   on_arm do
-    url "https://github.com/kryptic-sh/krypt/releases/download/v0.6.1/krypt-v0.6.1-aarch64-apple-darwin.tar.gz"
-    sha256 "fbc11712a3d1592dfe7b1ea5e45d65c5df9825325bf93c22d9f6aad7e227f38f"
+    url "https://github.com/kryptic-sh/krypt/releases/download/v0.7.0/krypt-v0.7.0-aarch64-apple-darwin.tar.gz"
+    sha256 "bf2fa7f66518b39a968a1a5f4aeb24aa73cffa14366ce28e62b760c468516a1f"
   end
   on_intel do
-    url "https://github.com/kryptic-sh/krypt/releases/download/v0.6.1/krypt-v0.6.1-x86_64-apple-darwin.tar.gz"
-    sha256 "bd40b13594ca148e8b1dba05aad49f9744880084449f8268ab9472c0a9624a3d"
+    url "https://github.com/kryptic-sh/krypt/releases/download/v0.7.0/krypt-v0.7.0-x86_64-apple-darwin.tar.gz"
+    sha256 "86d78472f50a90ee826e0f7aba3347002ea76c56332846d48b556692915a013f"
   end
 
   def install
