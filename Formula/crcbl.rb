@@ -5,7 +5,7 @@
 class Crcbl < Formula
   desc "Crucible engine's headless control CLI"
   homepage "https://crcbl.kryptic.sh"
-  version "0.21.0"
+  version "0.22.0"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -14,12 +14,12 @@ class Crcbl < Formula
   depends_on :macos
 
   on_arm do
-    url "https://github.com/kryptic-sh/crcbl/releases/download/v0.21.0/crcbl-v0.21.0-aarch64-apple-darwin.tar.gz"
-    sha256 "47e5d3023fa9f4f651ab778533c410399683b6255871559fbb1652b391b6673c"
+    url "https://github.com/kryptic-sh/crcbl/releases/download/v0.22.0/crcbl-v0.22.0-aarch64-apple-darwin.tar.gz"
+    sha256 "9c73522c4e69e5ca6569ae7dfd688ed5e9a5796190554333a3fbd5f3b1479a07"
   end
   on_intel do
-    url "https://github.com/kryptic-sh/crcbl/releases/download/v0.21.0/crcbl-v0.21.0-x86_64-apple-darwin.tar.gz"
-    sha256 "3c4e9110165ded5ea3a817f8c6ec5879d8f17ec6ba8c7c9eb42d567841628b52"
+    url "https://github.com/kryptic-sh/crcbl/releases/download/v0.22.0/crcbl-v0.22.0-x86_64-apple-darwin.tar.gz"
+    sha256 "0fef63b69295f7fd5ffd1b52cb369d29b201907d29d4b81ce8fd3dbbbb3c963e"
   end
 
   def install
