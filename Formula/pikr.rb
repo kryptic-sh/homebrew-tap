@@ -5,7 +5,7 @@
 class Pikr < Formula
   desc "Vim-modal application launcher — rofi replacement"
   homepage "https://pikr.kryptic.sh/"
-  version "0.10.2"
+  version "0.10.3"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -14,12 +14,12 @@ class Pikr < Formula
   depends_on :macos
 
   on_arm do
-    url "https://github.com/kryptic-sh/pikr/releases/download/v0.10.2/pikr-v0.10.2-aarch64-apple-darwin.tar.gz"
-    sha256 "55b15cc1b6c6437b28a9bc52504311fc5df587561a20a7c1242a9a22b2ab514e"
+    url "https://github.com/kryptic-sh/pikr/releases/download/v0.10.3/pikr-v0.10.3-aarch64-apple-darwin.tar.gz"
+    sha256 "463e508d36fbc098fcea0e713c0fb754fdbf9f2b6cf9d6b07d2c7b944dd71345"
   end
   on_intel do
-    url "https://github.com/kryptic-sh/pikr/releases/download/v0.10.2/pikr-v0.10.2-x86_64-apple-darwin.tar.gz"
-    sha256 "bdb19d910cd5648eb032b81060627ba350cd7ee835a45b372861d559f4e2dd28"
+    url "https://github.com/kryptic-sh/pikr/releases/download/v0.10.3/pikr-v0.10.3-x86_64-apple-darwin.tar.gz"
+    sha256 "081f30421a20088ed4b96967147920368f81a127cc0c34a525cc2f7b3218c1f7"
   end
 
   def install
