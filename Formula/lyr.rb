@@ -5,7 +5,7 @@
 class Lyr < Formula
   desc "Desktop status bar for Wayland, Windows and macOS"
   homepage "https://github.com/kryptic-sh/lyr"
-  version "0.6.0"
+  version "0.7.0"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -14,12 +14,12 @@ class Lyr < Formula
   depends_on :macos
 
   on_arm do
-    url "https://github.com/kryptic-sh/lyr/releases/download/v0.6.0/lyr-v0.6.0-aarch64-apple-darwin.tar.gz"
-    sha256 "4c4acc6ab86975f669ff22c1b50974dfbc58546e379f56c92ce02cdfc8535f17"
+    url "https://github.com/kryptic-sh/lyr/releases/download/v0.7.0/lyr-v0.7.0-aarch64-apple-darwin.tar.gz"
+    sha256 "a0e5324b1467cbd89ddfd1cd7316cddbc662dfd08e62cb10571ed629e97f04fc"
   end
   on_intel do
-    url "https://github.com/kryptic-sh/lyr/releases/download/v0.6.0/lyr-v0.6.0-x86_64-apple-darwin.tar.gz"
-    sha256 "5128acc6b8a0791403938c97e0e0bbdfec5c3882483d5163690bef388a59f496"
+    url "https://github.com/kryptic-sh/lyr/releases/download/v0.7.0/lyr-v0.7.0-x86_64-apple-darwin.tar.gz"
+    sha256 "c2930f486b5f73e1dcd5b558925e8b8e5fa2e22da5f35ff85c5fa4bc3ab38cfd"
   end
 
   def install
