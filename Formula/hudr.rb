@@ -5,7 +5,7 @@
 class Hudr < Formula
   desc "Fast (<2 ms), zero-fork, cross-platform LLM statusline renderer in Rust"
   homepage "https://github.com/kryptic-sh/hudr"
-  version "0.2.2"
+  version "0.2.3"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -14,12 +14,12 @@ class Hudr < Formula
   depends_on :macos
 
   on_arm do
-    url "https://github.com/kryptic-sh/hudr/releases/download/v0.2.2/hudr-v0.2.2-aarch64-apple-darwin.tar.gz"
-    sha256 "7d01c260071cf36026b7ad6ece36c380131e7fa909ec5c3593d6129823b61c20"
+    url "https://github.com/kryptic-sh/hudr/releases/download/v0.2.3/hudr-v0.2.3-aarch64-apple-darwin.tar.gz"
+    sha256 "49fbf490b9de035ec0888a27f53f7412cd956b84d02cf78cae011f9340ba2d12"
   end
   on_intel do
-    url "https://github.com/kryptic-sh/hudr/releases/download/v0.2.2/hudr-v0.2.2-x86_64-apple-darwin.tar.gz"
-    sha256 "0192334119559c53a68f717c46a953c652cdbbc06849c49b7a38b7f0f4038f8e"
+    url "https://github.com/kryptic-sh/hudr/releases/download/v0.2.3/hudr-v0.2.3-x86_64-apple-darwin.tar.gz"
+    sha256 "5b688843bc5d1a2fc2e43962ea91c6e8c78bd1a368ba859d93d27f3ef10be723"
   end
 
   def install
