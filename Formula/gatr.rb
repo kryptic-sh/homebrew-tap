@@ -5,7 +5,7 @@
 class Gatr < Formula
   desc "Machine-wide readers/writer lock between heavy agent work and performance measurements"
   homepage "https://github.com/kryptic-sh/gatr"
-  version "0.1.0"
+  version "0.1.1"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -14,12 +14,12 @@ class Gatr < Formula
   depends_on :macos
 
   on_arm do
-    url "https://github.com/kryptic-sh/gatr/releases/download/v0.1.0/gatr-v0.1.0-aarch64-apple-darwin.tar.gz"
-    sha256 "5d4c73a770a458e029cfa971b34e97e18232bdc718201fb3d52d2d9c32700bed"
+    url "https://github.com/kryptic-sh/gatr/releases/download/v0.1.1/gatr-v0.1.1-aarch64-apple-darwin.tar.gz"
+    sha256 "6fabc8bae75f95fb49563434154f97ae009dbc19b6ad7aac9c2f2b112f91ac1d"
   end
   on_intel do
-    url "https://github.com/kryptic-sh/gatr/releases/download/v0.1.0/gatr-v0.1.0-x86_64-apple-darwin.tar.gz"
-    sha256 "06a02beda5b1251956972fe560d1539e09e862b84e53637c0ef31c4babc9fe1c"
+    url "https://github.com/kryptic-sh/gatr/releases/download/v0.1.1/gatr-v0.1.1-x86_64-apple-darwin.tar.gz"
+    sha256 "351afb4a14df8fd0b009e7d8767e727e42f32232e5c6777ae1596d377ae2e5f0"
   end
 
   def install
