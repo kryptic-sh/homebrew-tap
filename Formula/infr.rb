@@ -5,7 +5,7 @@
 class Infr < Formula
   desc "Pure-Rust LLM inference engine with an OpenAI-compatible server"
   homepage "https://github.com/kryptic-sh/infr"
-  version "0.5.0"
+  version "0.6.0"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -14,12 +14,12 @@ class Infr < Formula
   depends_on :macos
 
   on_arm do
-    url "https://github.com/kryptic-sh/infr/releases/download/v0.5.0/infr-v0.5.0-aarch64-apple-darwin.tar.gz"
-    sha256 "dcc50271472be888dc5c35ea5e1c6fcf89dedecdb3afee8f19a541a8aa6e357f"
+    url "https://github.com/kryptic-sh/infr/releases/download/v0.6.0/infr-v0.6.0-aarch64-apple-darwin.tar.gz"
+    sha256 "e0d5cd425f253caad563a69f9bc2befdb686e0c882f4ff3808a10bbf55ae9d4b"
   end
   on_intel do
-    url "https://github.com/kryptic-sh/infr/releases/download/v0.5.0/infr-v0.5.0-x86_64-apple-darwin.tar.gz"
-    sha256 "109d2ab82b8f7256cca9d58d2c1aee618aff4bd11785522fc94ee8db35e4aa1c"
+    url "https://github.com/kryptic-sh/infr/releases/download/v0.6.0/infr-v0.6.0-x86_64-apple-darwin.tar.gz"
+    sha256 "a87ee90d9aceb16c246d031346928c04936d3378510a0c547f17f22afea6b373"
   end
 
   def install
