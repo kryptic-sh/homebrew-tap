@@ -5,7 +5,7 @@
 class Gpur < Formula
   desc "btop-style GPU monitor TUI — NVIDIA, AMD, Intel, Apple Silicon"
   homepage "https://github.com/kryptic-sh/gpur"
-  version "0.13.9"
+  version "0.14.0"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -14,12 +14,12 @@ class Gpur < Formula
   depends_on :macos
 
   on_arm do
-    url "https://github.com/kryptic-sh/gpur/releases/download/v0.13.9/gpur-v0.13.9-aarch64-apple-darwin.tar.gz"
-    sha256 "ecd2686b07193f8cd44be15016dc9aa10fe3e756ec6a60ef9c8d87f41f97a955"
+    url "https://github.com/kryptic-sh/gpur/releases/download/v0.14.0/gpur-v0.14.0-aarch64-apple-darwin.tar.gz"
+    sha256 "8c6ec86f3fc2c6510c5b193a349c58c7555a285518bd5dd361df209eb30848cb"
   end
   on_intel do
-    url "https://github.com/kryptic-sh/gpur/releases/download/v0.13.9/gpur-v0.13.9-x86_64-apple-darwin.tar.gz"
-    sha256 "6bd4f3392d56635560848f2199f08f2fd7a3df6344c2838bf50997d16277991e"
+    url "https://github.com/kryptic-sh/gpur/releases/download/v0.14.0/gpur-v0.14.0-x86_64-apple-darwin.tar.gz"
+    sha256 "30eac6f2756c9fc7c70d54adce67f32341cddd6c4fe8a4403f640478c90e08b4"
   end
 
   def install
