@@ -5,7 +5,7 @@
 class Hjkl < Formula
   desc "Vim-modal terminal editor: standalone TUI built on the hjkl engine"
   homepage "https://hjkl.kryptic.sh/"
-  version "0.46.0"
+  version "0.47.0"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -14,12 +14,12 @@ class Hjkl < Formula
   depends_on :macos
 
   on_arm do
-    url "https://github.com/kryptic-sh/hjkl/releases/download/v0.46.0/hjkl-v0.46.0-aarch64-apple-darwin.tar.gz"
-    sha256 "434e427a649c383f01dafd3b3a3596781e389aa9561ae25f1bf6633b72871be4"
+    url "https://github.com/kryptic-sh/hjkl/releases/download/v0.47.0/hjkl-v0.47.0-aarch64-apple-darwin.tar.gz"
+    sha256 "591a015dbd139911c60292379f0405f49652d14e59a70ed201592eb0038e4b4f"
   end
   on_intel do
-    url "https://github.com/kryptic-sh/hjkl/releases/download/v0.46.0/hjkl-v0.46.0-x86_64-apple-darwin.tar.gz"
-    sha256 "6dce88476845e5f6cc07cbc7af1f1d5835d8574ffed645d434ab07e933b4e38c"
+    url "https://github.com/kryptic-sh/hjkl/releases/download/v0.47.0/hjkl-v0.47.0-x86_64-apple-darwin.tar.gz"
+    sha256 "38780e3022add7ed8d56a138d8d4897929fbc73fa3b640d96f4805cfeb15560b"
   end
 
   def install
