@@ -5,7 +5,7 @@
 class Tmxr < Formula
   desc "Tmux-style terminal multiplexer for Linux, macOS and Windows"
   homepage "https://github.com/kryptic-sh/tmxr"
-  version "0.17.1"
+  version "0.18.0"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -14,12 +14,12 @@ class Tmxr < Formula
   depends_on :macos
 
   on_arm do
-    url "https://github.com/kryptic-sh/tmxr/releases/download/v0.17.1/tmxr-v0.17.1-aarch64-apple-darwin.tar.gz"
-    sha256 "ecc035d35c2371d232e260b7276472f68edbe9e6798a0c45fec1a0a9ca880a23"
+    url "https://github.com/kryptic-sh/tmxr/releases/download/v0.18.0/tmxr-v0.18.0-aarch64-apple-darwin.tar.gz"
+    sha256 "3829c9a9ad84c3d51a8f933c9b4d506fefbe6f0e4dd842e7efa7f763d16af722"
   end
   on_intel do
-    url "https://github.com/kryptic-sh/tmxr/releases/download/v0.17.1/tmxr-v0.17.1-x86_64-apple-darwin.tar.gz"
-    sha256 "f03c247c7ff1e98e8c8ef40efc9fe32b89c8d9f206c061be924dffa2c9339dca"
+    url "https://github.com/kryptic-sh/tmxr/releases/download/v0.18.0/tmxr-v0.18.0-x86_64-apple-darwin.tar.gz"
+    sha256 "ebf5375271574d741a276b6c4ba71f5fc59716ec01e867d3c16cd5233693041b"
   end
 
   def install
