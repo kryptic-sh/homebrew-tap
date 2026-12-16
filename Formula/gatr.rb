@@ -3,9 +3,9 @@
 # next tag — change `pkg/homebrew/gatr.rb.in` in the upstream repo and
 # let `.github/workflows/ci.yml` rebuild on the next release.
 class Gatr < Formula
-  desc "Machine-wide readers/writer lock between heavy agent work and performance measurements"
+  desc "Machine-wide readers/writer lock for heavy agent work and perf measurements"
   homepage "https://github.com/kryptic-sh/gatr"
-  version "0.1.1"
+  version "0.1.2"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -13,21 +13,19 @@ class Gatr < Formula
   # stay outside `on_macos`; `depends_on :macos` keeps it macOS-only.
   depends_on :macos
 
-  on_arm do
-    url "https://github.com/kryptic-sh/gatr/releases/download/v0.1.1/gatr-v0.1.1-aarch64-apple-darwin.tar.gz"
-    sha256 "6fabc8bae75f95fb49563434154f97ae009dbc19b6ad7aac9c2f2b112f91ac1d"
-  end
-  on_intel do
-    url "https://github.com/kryptic-sh/gatr/releases/download/v0.1.1/gatr-v0.1.1-x86_64-apple-darwin.tar.gz"
-    sha256 "351afb4a14df8fd0b009e7d8767e727e42f32232e5c6777ae1596d377ae2e5f0"
+  if Hardware::CPU.arm?
+    url "https://github.com/kryptic-sh/gatr/releases/download/v0.1.2/gatr-v0.1.2-aarch64-apple-darwin.tar.gz"
+    sha256 "aefecd70abd1c8850d15d195773803db8b4b72f42d2e884391658edd51c9bbe1"
+  else
+    url "https://github.com/kryptic-sh/gatr/releases/download/v0.1.2/gatr-v0.1.2-x86_64-apple-darwin.tar.gz"
+    sha256 "ea5b478cb587fc16eb130b81962fcc9750ce45d51372d36166faed5f317c2a67"
   end
 
   def install
     bin.install "gatr"
-    # Default shell_parameter_format appends the shell name:
-    # `gatr --completions bash|zsh|fish`.
-    generate_completions_from_executable(bin/"gatr", "--completions",
-                                         shells: [:bash, :zsh, :fish])
+    # Default shells and shell_parameter_format: bash, zsh and fish, with the
+    # shell name appended: `gatr --completions bash|zsh|fish`.
+    generate_completions_from_executable(bin/"gatr", "--completions")
     (man1/"gatr.1").write Utils.safe_popen_read(bin/"gatr", "--man")
   end
 
