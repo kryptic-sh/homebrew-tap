@@ -4,7 +4,7 @@
 class Hrdr < Formula
   desc "Herder — fast, agentic coding harness for OpenAI-compatible models"
   homepage "https://github.com/kryptic-sh/hrdr"
-  version "0.31.0"
+  version "0.32.0"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -13,11 +13,11 @@ class Hrdr < Formula
   depends_on :macos
 
   if Hardware::CPU.arm?
-    url "https://github.com/kryptic-sh/hrdr/releases/download/v0.31.0/hrdr-v0.31.0-aarch64-apple-darwin.tar.gz"
-    sha256 "af181db424dc8b15a4ff78b595fe06181ef565f7dafc3aba67fcc6966103e1ed"
+    url "https://github.com/kryptic-sh/hrdr/releases/download/v0.32.0/hrdr-v0.32.0-aarch64-apple-darwin.tar.gz"
+    sha256 "ebac60d5c966cb74433e26d9ea0472e80d5b2b4b7c0a9ebad28f5c17813de88d"
   else
-    url "https://github.com/kryptic-sh/hrdr/releases/download/v0.31.0/hrdr-v0.31.0-x86_64-apple-darwin.tar.gz"
-    sha256 "0bb0c928b756ef5474ef6db4542682cd45b4d6e451b827752ef7a5097d7e6670"
+    url "https://github.com/kryptic-sh/hrdr/releases/download/v0.32.0/hrdr-v0.32.0-x86_64-apple-darwin.tar.gz"
+    sha256 "90318dbf3aba85e1c9fceafed75d07e8b11a1b551c9d12f84837427c6e319da3"
   end
 
   def install
