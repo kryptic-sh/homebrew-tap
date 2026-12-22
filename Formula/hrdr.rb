@@ -2,23 +2,19 @@
 # Edits made directly to this file in the tap will be overwritten on the
 # next release. To change this formula, change the upstream repo's release job.
 class Hrdr < Formula
-  desc "Herder — fast, agentic coding harness for OpenAI-compatible models"
-  homepage "https://github.com/kryptic-sh/hrdr"
-  version "0.32.0"
+  desc "Fast, agentic coding harness for OpenAI-compatible models"
+  homepage "https://www.kryptic.sh/projects/hrdr/"
+  url "https://github.com/kryptic-sh/hrdr/releases/download/v0.33.0/hrdr-v0.33.0-aarch64-apple-darwin.tar.gz"
+  version "0.33.0"
+  sha256 "9afa2b8980336116c71867a48e9b7654940c8f0fd866d04c4a0a3ad52713398d"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
-  # the tap, and refuses the whole tap if one has no URL there, so the URLs
-  # stay outside `on_macos`; `depends_on :macos` keeps it to macos.
+  # the tap, and refuses the whole tap if one has no URL there, so the one URL
+  # sits outside any OS or CPU branch; the depends_on lines keep it to the
+  # architecture and OS it was built for.
+  depends_on arch: :arm64
   depends_on :macos
-
-  if Hardware::CPU.arm?
-    url "https://github.com/kryptic-sh/hrdr/releases/download/v0.32.0/hrdr-v0.32.0-aarch64-apple-darwin.tar.gz"
-    sha256 "ebac60d5c966cb74433e26d9ea0472e80d5b2b4b7c0a9ebad28f5c17813de88d"
-  else
-    url "https://github.com/kryptic-sh/hrdr/releases/download/v0.32.0/hrdr-v0.32.0-x86_64-apple-darwin.tar.gz"
-    sha256 "90318dbf3aba85e1c9fceafed75d07e8b11a1b551c9d12f84837427c6e319da3"
-  end
 
   def install
     bin.install "hrdr"
