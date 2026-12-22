@@ -3,29 +3,57 @@
 # next tag — change `pkg/homebrew/grft.rb.in` in the upstream repo and
 # let `.github/workflows/ci.yml` rebuild on the next release.
 class Grft < Formula
-  desc "Git-compatible command line built on the grft libraries"
+  desc "Git-compatible command-line tool built on the grft libraries"
   homepage "https://github.com/kryptic-sh/grft"
-  version "0.1.1"
+  url "https://github.com/kryptic-sh/grft/releases/download/v0.2.0/grft-v0.2.0-aarch64-apple-darwin.tar.gz"
+  version "0.2.0"
+  sha256 "4def0cc10b27ba3456c430ce88b66ebad3c4c0dae4a0d91b8fcbb94a182091d0"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
-  # the tap, and refuses the whole tap if one has no URL there, so the URLs
-  # stay outside `on_macos`; `depends_on :macos` keeps it macOS-only.
+  # the tap, and refuses the whole tap if one has no URL there, so the one
+  # URL sits outside any OS or CPU branch; the `depends_on` lines keep the
+  # formula to macOS on Apple Silicon, the only macOS build grft ships.
+  depends_on arch: :arm64
   depends_on :macos
-
-  on_arm do
-    url "https://github.com/kryptic-sh/grft/releases/download/v0.1.1/grft-v0.1.1-aarch64-apple-darwin.tar.gz"
-    sha256 "9b3f48a42e01e4b709349f64b14a2853b17bc221de9f5e7ff3402edf7fb150aa"
-  end
-  on_intel do
-    url "https://github.com/kryptic-sh/grft/releases/download/v0.1.1/grft-v0.1.1-x86_64-apple-darwin.tar.gz"
-    sha256 "99aee7e138f26296a0d55e2549dc00f7870bfb341ee572233e1255b67a97d158"
-  end
 
   # grft can be installed as `git`, but this formula installs it only as
   # `grft`, so it never shadows the git Homebrew or macOS provides.
   def install
     bin.install "grft"
+
+    # Default shells and shell_parameter_format: bash, zsh and fish, with the
+    # shell name appended: `grft --completions bash|zsh|fish`.
+    generate_completions_from_executable(bin/"grft", "--completions")
+    # A binary that exits 0 and prints nothing leaves an empty file.
+    [
+      bash_completion/"grft",
+      zsh_completion/"_grft",
+      fish_completion/"grft.fish",
+    ].each do |file|
+      raise "#{file} is empty" unless file.size?
+    end
+    # Every man page `<binary> --man-dir` writes, each in its own section.
+    %w[grft].each do |binary|
+      man_dir = buildpath/"man-dir"/binary
+      man_dir.mkpath
+      system bin/binary, "--man-dir", man_dir
+      raise "#{binary}: --man-dir wrote no #{binary}.1" unless (man_dir/"#{binary}.1").size?
+
+      man_dir.children.sort.each do |page|
+        file = page.basename.to_s
+        section = file[/\A[^.].*\.([1-9])\z/m, 1]
+        is_page = page.file? && !page.symlink? && page.size?
+        raise "#{binary}: --man-dir wrote '#{file}', which is not a man page" if section.nil? || !is_page
+
+        section_dir = man/"man#{section}"
+        if (section_dir/file).exist?
+          raise "#{binary}: --man-dir wrote '#{file}', which another binary already installed"
+        end
+
+        section_dir.install page
+      end
+    end
   end
 
   def caveats
