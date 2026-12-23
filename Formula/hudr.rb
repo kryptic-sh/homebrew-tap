@@ -3,30 +3,39 @@
 # next tag — change `pkg/homebrew/hudr.rb.in` in the upstream repo and
 # let `.github/workflows/ci.yml` rebuild on the next release.
 class Hudr < Formula
-  desc "Fast (<2 ms), zero-fork, cross-platform LLM statusline renderer in Rust"
-  homepage "https://github.com/kryptic-sh/hudr"
-  version "0.5.0"
+  desc "Fast, zero-fork, cross-platform statusline renderer for LLM tools"
+  homepage "https://www.kryptic.sh/projects/hudr/"
+  # Homebrew loads each formula for every OS and architecture when it taps
+  # the tap, and refuses the whole tap if one has no URL there, so the one
+  # URL stays outside any OS or CPU branch; the `depends_on` lines below keep
+  # it to Apple Silicon macOS.
+  url "https://github.com/kryptic-sh/hudr/releases/download/v0.6.0/hudr-v0.6.0-aarch64-apple-darwin.tar.gz"
+  version "0.6.0"
+  sha256 "dad96a56135cad18dd410c037b2e720603445606097099bbcddd4c24f9c30925"
   license "MIT"
 
-  # Homebrew loads each formula for every OS and architecture when it taps
-  # the tap, and refuses the whole tap if one has no URL there, so the URLs
-  # stay outside `on_macos`; `depends_on :macos` keeps it macOS-only.
+  depends_on arch: :arm64
   depends_on :macos
-
-  if Hardware::CPU.arm?
-    url "https://github.com/kryptic-sh/hudr/releases/download/v0.5.0/hudr-v0.5.0-aarch64-apple-darwin.tar.gz"
-    sha256 "a97432695134cd0c461ab08c5cc5ef7a7aa58bbe19ff48044749df9eeffd0892"
-  else
-    url "https://github.com/kryptic-sh/hudr/releases/download/v0.5.0/hudr-v0.5.0-x86_64-apple-darwin.tar.gz"
-    sha256 "bbb205b632791826c18566165fdb4adbec920cf98547d38656627fe0fdd796e3"
-  end
 
   def install
     bin.install "hudr"
     # Default shells and shell_parameter_format: bash, zsh and fish, with the
     # shell name appended: `hudr --completions bash|zsh|fish`.
     generate_completions_from_executable(bin/"hudr", "--completions")
-    (man1/"hudr.1").write Utils.safe_popen_read(bin/"hudr", "--man")
+    [bash_completion/"hudr", zsh_completion/"_hudr", fish_completion/"hudr.fish"].each do |file|
+      raise "#{file} is empty" unless file.size?
+    end
+    # A page for hudr and one for each subcommand.
+    man_dir = buildpath/"man-dir"
+    man_dir.mkpath
+    system bin/"hudr", "--man-dir", man_dir
+    raise "hudr: --man-dir wrote no hudr.1" unless (man_dir/"hudr.1").size?
+
+    man_dir.children.each do |page|
+      is_page = page.extname == ".1" && page.file? && !page.symlink? && page.size?
+      raise "hudr: --man-dir wrote '#{page.basename}', which is not a man page" unless is_page
+    end
+    man1.install man_dir.children
   end
 
   test do
