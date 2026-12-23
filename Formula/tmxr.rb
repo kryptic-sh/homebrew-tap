@@ -3,22 +3,18 @@
 # next release. To change this formula, change the upstream repo's release job.
 class Tmxr < Formula
   desc "Tmux-style terminal multiplexer for Linux, macOS and Windows"
-  homepage "https://github.com/kryptic-sh/tmxr"
-  version "0.20.0"
+  homepage "https://www.kryptic.sh/projects/tmxr/"
+  url "https://github.com/kryptic-sh/tmxr/releases/download/v0.21.0/tmxr-v0.21.0-aarch64-apple-darwin.tar.gz"
+  version "0.21.0"
+  sha256 "70b53bff4efe30257f1c8b13860f2bdc182adc5230dd204aad76c27f8f68c760"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
-  # the tap, and refuses the whole tap if one has no URL there, so the URLs
-  # stay outside `on_macos`; `depends_on :macos` keeps it to macos.
+  # the tap, and refuses the whole tap if one has no URL there, so the one URL
+  # sits outside any OS or CPU branch; the depends_on lines keep it to the
+  # architecture and OS it was built for.
+  depends_on arch: :arm64
   depends_on :macos
-
-  if Hardware::CPU.arm?
-    url "https://github.com/kryptic-sh/tmxr/releases/download/v0.20.0/tmxr-v0.20.0-aarch64-apple-darwin.tar.gz"
-    sha256 "5ac290d3c7c4201d5caaac4ce9464ec32af5846280ce0d2251e46c2af143c47d"
-  else
-    url "https://github.com/kryptic-sh/tmxr/releases/download/v0.20.0/tmxr-v0.20.0-x86_64-apple-darwin.tar.gz"
-    sha256 "00619da68534e9648162890625c8b8fc4ff150bb16c4fe29b236a45f5d87a471"
-  end
 
   def install
     bin.install "tmxr"
@@ -26,6 +22,15 @@ class Tmxr < Formula
     # shell name appended: `tmxr --completions bash|zsh|fish`.
     generate_completions_from_executable(bin/"tmxr", "--completions")
     (man1/"tmxr.1").write Utils.safe_popen_read(bin/"tmxr", "--man")
+    # A binary that exits 0 and prints nothing leaves an empty file.
+    [
+      bash_completion/"tmxr",
+      zsh_completion/"_tmxr",
+      fish_completion/"tmxr.fish",
+      man1/"tmxr.1",
+    ].each do |file|
+      raise "#{file} is empty" unless file.size?
+    end
   end
 
   test do
