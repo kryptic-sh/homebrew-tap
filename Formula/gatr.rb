@@ -3,30 +3,39 @@
 # next tag — change `pkg/homebrew/gatr.rb.in` in the upstream repo and
 # let `.github/workflows/ci.yml` rebuild on the next release.
 class Gatr < Formula
-  desc "Machine-wide readers/writer lock for heavy agent work and perf measurements"
-  homepage "https://github.com/kryptic-sh/gatr"
-  version "0.1.2"
+  desc "Machine-wide lock that keeps heavy agent work out of performance runs"
+  homepage "https://www.kryptic.sh/projects/gatr/"
+  url "https://github.com/kryptic-sh/gatr/releases/download/v0.2.0/gatr-v0.2.0-aarch64-apple-darwin.tar.gz"
+  version "0.2.0"
+  sha256 "f413ded5f4435c716caa0dd582231913ea401114425b9d444ffa1a1e7d6dc49d"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
-  # the tap, and refuses the whole tap if one has no URL there, so the URLs
-  # stay outside `on_macos`; `depends_on :macos` keeps it macOS-only.
+  # the tap, and refuses the whole tap if one has no URL there, so the URL
+  # stays outside any OS or CPU branch; the `depends_on` lines keep it to
+  # Apple Silicon Macs.
+  depends_on arch: :arm64
   depends_on :macos
-
-  if Hardware::CPU.arm?
-    url "https://github.com/kryptic-sh/gatr/releases/download/v0.1.2/gatr-v0.1.2-aarch64-apple-darwin.tar.gz"
-    sha256 "aefecd70abd1c8850d15d195773803db8b4b72f42d2e884391658edd51c9bbe1"
-  else
-    url "https://github.com/kryptic-sh/gatr/releases/download/v0.1.2/gatr-v0.1.2-x86_64-apple-darwin.tar.gz"
-    sha256 "ea5b478cb587fc16eb130b81962fcc9750ce45d51372d36166faed5f317c2a67"
-  end
 
   def install
     bin.install "gatr"
     # Default shells and shell_parameter_format: bash, zsh and fish, with the
     # shell name appended: `gatr --completions bash|zsh|fish`.
     generate_completions_from_executable(bin/"gatr", "--completions")
-    (man1/"gatr.1").write Utils.safe_popen_read(bin/"gatr", "--man")
+    [bash_completion/"gatr", zsh_completion/"_gatr", fish_completion/"gatr.fish"].each do |file|
+      raise "#{file} is empty" unless file.size?
+    end
+    # A page for gatr and one for each subcommand.
+    man_dir = buildpath/"man-dir"
+    man_dir.mkpath
+    system bin/"gatr", "--man-dir", man_dir
+    raise "gatr: --man-dir wrote no gatr.1" unless (man_dir/"gatr.1").size?
+
+    man_dir.children.each do |page|
+      is_page = page.extname == ".1" && page.file? && !page.symlink? && page.size?
+      raise "gatr: --man-dir wrote '#{page.basename}', which is not a man page" unless is_page
+    end
+    man1.install man_dir.children
   end
 
   test do
