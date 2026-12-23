@@ -4,9 +4,9 @@
 class Krypt < Formula
   desc "Cross-platform, config-driven dotfiles manager"
   homepage "https://www.kryptic.sh/projects/krypt/"
-  url "https://github.com/kryptic-sh/krypt/releases/download/v0.8.0/krypt-v0.8.0-aarch64-apple-darwin.tar.gz"
-  version "0.8.0"
-  sha256 "9f7af7e2bd55713c22f0e9bb7f42d78e997151bb1130244422efc9b89d9602b9"
+  url "https://github.com/kryptic-sh/krypt/releases/download/v0.8.1/krypt-v0.8.1-aarch64-apple-darwin.tar.gz"
+  version "0.8.1"
+  sha256 "d71f71a82512f91e06ac90a227c04df8eece5f029de51ba9da36d1c04a4e2dce"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
