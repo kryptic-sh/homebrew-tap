@@ -3,22 +3,18 @@
 # next release. To change this formula, change the upstream repo's release job.
 class Infr < Formula
   desc "Pure-Rust LLM inference engine with an OpenAI-compatible server"
-  homepage "https://github.com/kryptic-sh/infr"
-  version "0.9.1"
+  homepage "https://www.kryptic.sh/projects/infr/"
+  url "https://github.com/kryptic-sh/infr/releases/download/v0.10.0/infr-v0.10.0-aarch64-apple-darwin.tar.gz"
+  version "0.10.0"
+  sha256 "0a4c2bc67f3f0c4ad9dea844e52b657b0715db4b18928bd82eb6770c85998cce"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
-  # the tap, and refuses the whole tap if one has no URL there, so the URLs
-  # stay outside `on_macos`; `depends_on :macos` keeps it to macos.
+  # the tap, and refuses the whole tap if one has no URL there, so the one URL
+  # sits outside any OS or CPU branch; the depends_on lines keep it to the
+  # architecture and OS it was built for.
+  depends_on arch: :arm64
   depends_on :macos
-
-  if Hardware::CPU.arm?
-    url "https://github.com/kryptic-sh/infr/releases/download/v0.9.1/infr-v0.9.1-aarch64-apple-darwin.tar.gz"
-    sha256 "3591fc4de2644f7786232b73d5e69a9ac87ffaad16fa2f7816cf70f69347dfc4"
-  else
-    url "https://github.com/kryptic-sh/infr/releases/download/v0.9.1/infr-v0.9.1-x86_64-apple-darwin.tar.gz"
-    sha256 "2c7cbf96fd272325ba8106d80bbae6508795a87aa02b950fbdd2a5bd1d100904"
-  end
 
   def install
     bin.install "infr"
