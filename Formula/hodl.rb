@@ -4,9 +4,9 @@
 class Hodl < Formula
   desc "Light crypto wallet for the terminal"
   homepage "https://www.kryptic.sh/projects/hodl/"
-  url "https://github.com/kryptic-sh/hodl/releases/download/v0.8.0/hodl-v0.8.0-aarch64-apple-darwin.tar.gz"
-  version "0.8.0"
-  sha256 "75274030811e2ec78f1871036e95a274266f8e67c3b8e4d7fd00450b6fcc8c59"
+  url "https://github.com/kryptic-sh/hodl/releases/download/v0.8.1/hodl-v0.8.1-aarch64-apple-darwin.tar.gz"
+  version "0.8.1"
+  sha256 "adfcc88439554e321e49bbdf42bda6826d714e9558f7d9d9afc60acdb05a7fff"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
