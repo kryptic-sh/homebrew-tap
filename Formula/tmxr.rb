@@ -4,9 +4,9 @@
 class Tmxr < Formula
   desc "Tmux-style terminal multiplexer for Linux, macOS and Windows"
   homepage "https://www.kryptic.sh/projects/tmxr/"
-  url "https://github.com/kryptic-sh/tmxr/releases/download/v0.21.1/tmxr-v0.21.1-aarch64-apple-darwin.tar.gz"
-  version "0.21.1"
-  sha256 "00065e25bd32aa76dd0428ef98a7dc13fcd5274240967d6d534f5104f58218dc"
+  url "https://github.com/kryptic-sh/tmxr/releases/download/v0.21.2/tmxr-v0.21.2-aarch64-apple-darwin.tar.gz"
+  version "0.21.2"
+  sha256 "8968c93f3a564a120e10c8cda9d8268d813bd2ba0869b94b10828679222a9e62"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
