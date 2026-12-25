@@ -9,9 +9,9 @@ class Hudr < Formula
   # the tap, and refuses the whole tap if one has no URL there, so the one
   # URL stays outside any OS or CPU branch; the `depends_on` lines below keep
   # it to Apple Silicon macOS.
-  url "https://github.com/kryptic-sh/hudr/releases/download/v0.6.0/hudr-v0.6.0-aarch64-apple-darwin.tar.gz"
-  version "0.6.0"
-  sha256 "dad96a56135cad18dd410c037b2e720603445606097099bbcddd4c24f9c30925"
+  url "https://github.com/kryptic-sh/hudr/releases/download/v0.7.0/hudr-v0.7.0-aarch64-apple-darwin.tar.gz"
+  version "0.7.0"
+  sha256 "142f7e979deb73f5cbb399620271d633784d1087931ed8cb972d46f2a434f89f"
   license "MIT"
 
   depends_on arch: :arm64
