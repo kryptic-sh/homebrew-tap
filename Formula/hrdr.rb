@@ -4,9 +4,9 @@
 class Hrdr < Formula
   desc "Fast, agentic coding harness for OpenAI-compatible models"
   homepage "https://www.kryptic.sh/projects/hrdr/"
-  url "https://github.com/kryptic-sh/hrdr/releases/download/v0.35.0/hrdr-v0.35.0-aarch64-apple-darwin.tar.gz"
-  version "0.35.0"
-  sha256 "d79fe5f3f38be89d9224dfdd74bb5116dbb868576d73587bb5fea16f15b2892c"
+  url "https://github.com/kryptic-sh/hrdr/releases/download/v0.36.0/hrdr-v0.36.0-aarch64-apple-darwin.tar.gz"
+  version "0.36.0"
+  sha256 "9ed92cd86ff0f2d221f78a222db187bb060273c8420db7b772bd53576857902c"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
