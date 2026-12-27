@@ -5,9 +5,9 @@
 class Gatr < Formula
   desc "Machine-wide lock that keeps heavy agent work out of performance runs"
   homepage "https://www.kryptic.sh/projects/gatr/"
-  url "https://github.com/kryptic-sh/gatr/releases/download/v0.3.1/gatr-v0.3.1-aarch64-apple-darwin.tar.gz"
-  version "0.3.1"
-  sha256 "2525ca5ca09de5e0244ade5eb97aa3591a8cf864325271e35dffc06932ac41ba"
+  url "https://github.com/kryptic-sh/gatr/releases/download/v0.4.0/gatr-v0.4.0-aarch64-apple-darwin.tar.gz"
+  version "0.4.0"
+  sha256 "05d61ea37e17df1ff0a1fcfce7dec152d2993946e515d1d1f2ebc035fdb29d50"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
