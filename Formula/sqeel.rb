@@ -4,9 +4,9 @@
 class Sqeel < Formula
   desc "Vim-modal SQL client for the terminal with LSP-aware editing"
   homepage "https://www.kryptic.sh/projects/sqeel/"
-  url "https://github.com/kryptic-sh/sqeel/releases/download/v0.9.0/sqeel-v0.9.0-aarch64-apple-darwin.tar.gz"
-  version "0.9.0"
-  sha256 "1a0f133a7fe851d3866f4f540b163ea68d9987e3f3ea9a3de7c05ad0a370be95"
+  url "https://github.com/kryptic-sh/sqeel/releases/download/v0.9.1/sqeel-v0.9.1-aarch64-apple-darwin.tar.gz"
+  version "0.9.1"
+  sha256 "459828efbee813b10ee732679ffbaab99edbdc85afe95b8c9008bb0ab8a4e14c"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
