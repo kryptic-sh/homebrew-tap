@@ -4,9 +4,9 @@
 class Lyr < Formula
   desc "Desktop status bar for Linux (Wayland), Windows and macOS"
   homepage "https://github.com/kryptic-sh/lyr"
-  url "https://github.com/kryptic-sh/lyr/releases/download/v0.8.0/lyr-v0.8.0-aarch64-apple-darwin.tar.gz"
-  version "0.8.0"
-  sha256 "5acb64797c0bee188477dd219e5822fc3dc18d8164871dfd2936f7d10f621b07"
+  url "https://github.com/kryptic-sh/lyr/releases/download/v0.8.1/lyr-v0.8.1-aarch64-apple-darwin.tar.gz"
+  version "0.8.1"
+  sha256 "c5a9451c2c5e5af8971db42f64ec617783965bd203e72b2ee08a87b304c9fe23"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
