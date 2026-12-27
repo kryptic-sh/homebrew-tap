@@ -4,9 +4,9 @@
 class Infr < Formula
   desc "Pure-Rust LLM inference engine with an OpenAI-compatible server"
   homepage "https://www.kryptic.sh/projects/infr/"
-  url "https://github.com/kryptic-sh/infr/releases/download/v0.10.0/infr-v0.10.0-aarch64-apple-darwin.tar.gz"
-  version "0.10.0"
-  sha256 "0a4c2bc67f3f0c4ad9dea844e52b657b0715db4b18928bd82eb6770c85998cce"
+  url "https://github.com/kryptic-sh/infr/releases/download/v0.11.0/infr-v0.11.0-aarch64-apple-darwin.tar.gz"
+  version "0.11.0"
+  sha256 "9b22aa88973b4906d7b7d7df269d939b15f5b6a3ec1ab4ca512e2648995e080e"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -21,7 +21,35 @@ class Infr < Formula
     # Default shells and shell_parameter_format: bash, zsh and fish, with the
     # shell name appended: `infr --completions bash|zsh|fish`.
     generate_completions_from_executable(bin/"infr", "--completions")
-    (man1/"infr.1").write Utils.safe_popen_read(bin/"infr", "--man")
+    # A binary that exits 0 and prints nothing leaves an empty file.
+    [
+      bash_completion/"infr",
+      zsh_completion/"_infr",
+      fish_completion/"infr.fish",
+    ].each do |file|
+      raise "#{file} is empty" unless file.size?
+    end
+    # Every man page `<binary> --man-dir` writes, each in its own section.
+    %w[infr].each do |binary|
+      man_dir = buildpath/"man-dir"/binary
+      man_dir.mkpath
+      system bin/binary, "--man-dir", man_dir
+      raise "#{binary}: --man-dir wrote no #{binary}.1" unless (man_dir/"#{binary}.1").size?
+
+      man_dir.children.sort.each do |page|
+        file = page.basename.to_s
+        section = file[/\A[^.].*\.([1-9])\z/m, 1]
+        is_page = page.file? && !page.symlink? && page.size?
+        raise "#{binary}: --man-dir wrote '#{file}', which is not a man page" if section.nil? || !is_page
+
+        section_dir = man/"man#{section}"
+        if (section_dir/file).exist?
+          raise "#{binary}: --man-dir wrote '#{file}', which another binary already installed"
+        end
+
+        section_dir.install page
+      end
+    end
   end
 
   test do
