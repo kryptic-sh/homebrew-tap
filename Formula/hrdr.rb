@@ -4,9 +4,9 @@
 class Hrdr < Formula
   desc "Fast, agentic coding harness for OpenAI-compatible models"
   homepage "https://www.kryptic.sh/projects/hrdr/"
-  url "https://github.com/kryptic-sh/hrdr/releases/download/v0.37.0/hrdr-v0.37.0-aarch64-apple-darwin.tar.gz"
-  version "0.37.0"
-  sha256 "9ffb52e9544841b742fef4cf69af6f6789c54ea98d266779a8c0844ad34cda0b"
+  url "https://github.com/kryptic-sh/hrdr/releases/download/v0.38.0/hrdr-v0.38.0-aarch64-apple-darwin.tar.gz"
+  version "0.38.0"
+  sha256 "e093505441df7c6d3834213bd63c4ea0b9d8b0db0ec0eaaa156fbe32f1e05077"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
@@ -22,6 +22,15 @@ class Hrdr < Formula
     # shell name appended: `hrdr --completions bash|zsh|fish`.
     generate_completions_from_executable(bin/"hrdr", "--completions")
     (man1/"hrdr.1").write Utils.safe_popen_read(bin/"hrdr", "--man")
+    # A binary that exits 0 and prints nothing leaves an empty file.
+    [
+      bash_completion/"hrdr",
+      zsh_completion/"_hrdr",
+      fish_completion/"hrdr.fish",
+      man1/"hrdr.1",
+    ].each do |file|
+      raise "#{file} is empty" unless file.size?
+    end
   end
 
   test do
