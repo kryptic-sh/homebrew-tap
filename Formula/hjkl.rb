@@ -4,9 +4,9 @@
 class Hjkl < Formula
   desc "Vim-modal terminal editor built on the hjkl engine"
   homepage "https://www.kryptic.sh/projects/hjkl/"
-  url "https://github.com/kryptic-sh/hjkl/releases/download/v0.50.0/hjkl-v0.50.0-aarch64-apple-darwin.tar.gz"
-  version "0.50.0"
-  sha256 "72f0b8961a54b39de27e7143481eaf75cdb9d1b82cc39dffccfa1e31ec12c3b9"
+  url "https://github.com/kryptic-sh/hjkl/releases/download/v0.50.1/hjkl-v0.50.1-aarch64-apple-darwin.tar.gz"
+  version "0.50.1"
+  sha256 "59b52f5e4e36fd22c422ad2f7d8720716e03c8d6a78f9bf0f693be606a14b2c5"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
