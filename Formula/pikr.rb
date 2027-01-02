@@ -4,9 +4,9 @@
 class Pikr < Formula
   desc "Vim-modal picker and launcher, a rofi replacement with hjkl keys"
   homepage "https://www.kryptic.sh/projects/pikr/"
-  url "https://github.com/kryptic-sh/pikr/releases/download/v0.11.0/pikr-v0.11.0-aarch64-apple-darwin.tar.gz"
-  version "0.11.0"
-  sha256 "d3a33f2d6997af276a4e3bb156206b45cf0f8dbce670fdd0845bb372282fcde4"
+  url "https://github.com/kryptic-sh/pikr/releases/download/v0.12.0/pikr-v0.12.0-aarch64-apple-darwin.tar.gz"
+  version "0.12.0"
+  sha256 "78582ee5d4cfee687cf6d367827779d005d61f2ef4b67b543d3c4ce05c9d7ec7"
   license "MIT"
 
   # Homebrew loads each formula for every OS and architecture when it taps
